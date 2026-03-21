@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
  * Class Segmentflow_Tracking
  *
  * Handles injection of the Segmentflow CDN SDK script into the storefront.
- * The SDK is loaded from cdn.cloud.segmentflow.ai and initialized with the site's
+ * The SDK is loaded from cdn.cloud.segmentflow.ai/v1/sdk.js and initialized with the site's
  * write key and WordPress user context.
  *
  * Integration-specific context (WooCommerce cart, currency, etc.) is added
@@ -133,7 +133,7 @@ class Segmentflow_Tracking {
 		// See: https://make.wordpress.org/core/2023/07/14/registering-scripts-with-async-and-defer-attributes-in-wordpress-6-3/
 		wp_enqueue_script(
 			self::SDK_HANDLE,
-			'https://cdn.cloud.segmentflow.ai/sdk.js',
+			'https://cdn.cloud.segmentflow.ai/v1/sdk.js',
 			[],
 			SEGMENTFLOW_VERSION,
 			[
@@ -171,10 +171,10 @@ class Segmentflow_Tracking {
 
 		$inline_js .= "\tif (wpContext.userId) {\n";
 
-		if ( function_exists( 'is_wc_endpoint_url' ) && is_wc_endpoint_url( 'order-received' ) ) {
-			// On thankyou page: webhook-based identity handles this via appendIdentitySignal().
-			// Skipping PHP identify to prevent overwriting the billing email with the WP user email.
-		} else {
+		// On the WooCommerce thank-you page, webhook-based identity handles
+		// identification via appendIdentitySignal(). Skip the PHP identify
+		// call to prevent overwriting the billing email with the WP user email.
+		if ( ! ( function_exists( 'is_wc_endpoint_url' ) && is_wc_endpoint_url( 'order-received' ) ) ) {
 			$inline_js .= "\t\tvar traits = {};\n";
 
 			if ( ! ( function_exists( 'is_checkout' ) && is_checkout() ) ) {

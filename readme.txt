@@ -5,7 +5,7 @@ Requires at least: 5.8
 Tested up to: 6.9
 Requires PHP: 8.1
 x-release-please-start-version: .
-Stable tag: 1.3.0
+Stable tag: 1.4.0
 x-release-please-end: .
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -95,7 +95,7 @@ email marketing and customer data platform. A Segmentflow account is required.
 = Segmentflow Tracking SDK =
 
 When the plugin is connected, a JavaScript tracking SDK is loaded from
-Segmentflow's CDN (https://cdn.cloud.segmentflow.ai/sdk.js) on all frontend pages.
+Segmentflow's CDN (https://cdn.cloud.segmentflow.ai/v1/sdk.js) on all frontend pages.
 This SDK collects page view events and, for logged-in users, sends their
 WordPress user ID and email address to Segmentflow for visitor identification.
 
