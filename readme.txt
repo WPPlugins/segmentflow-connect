@@ -5,12 +5,12 @@ Requires at least: 5.8
 Tested up to: 6.9
 Requires PHP: 8.1
 x-release-please-start-version: .
-Stable tag: 2.1.1
+Stable tag: 2.1.2
 x-release-please-end: .
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Connect your WordPress website or WooCommerce store to Segmentflow for AI-powered email marketing, customer segmentation, and revenue attribution.
+AI email marketing for WordPress and WooCommerce — natural-language segments, one-click campaigns, and revenue attribution.
 
 == Description ==
 
