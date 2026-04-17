@@ -5,7 +5,7 @@ Requires at least: 5.8
 Tested up to: 6.9
 Requires PHP: 8.1
 x-release-please-start-version: .
-Stable tag: 2.1.0
+Stable tag: 2.1.1
 x-release-please-end: .
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -134,6 +134,9 @@ screen.
 4. WooCommerce integration -- Store URL, WC version, currency, and enrichment status
 
 == Changelog ==
+
+= Unreleased =
+* Update brand logos to v2
 
 = 1.0.6 =
 * Add dedicated Forms tab with site URL copy button, dashboard links, setup guide, and testing tip
