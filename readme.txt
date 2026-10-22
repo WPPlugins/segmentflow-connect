@@ -2,10 +2,10 @@
 Contributors: olivernaaris
 Tags: email marketing, analytics, segmentation, woocommerce, tracking
 Requires at least: 5.8
-Tested up to: 6.9
-Requires PHP: 8.1
+Tested up to: 7.1
+Requires PHP: 8.2
 x-release-please-start-version: .
-Stable tag: 2.4.0
+Stable tag: 2.5.0
 x-release-please-end: .
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -35,7 +35,7 @@ When WooCommerce is active, Segmentflow Connect automatically enables additional
 
 * **Automatic data sync** -- Customers, orders, and products sync to Segmentflow
 * **Real-time webhooks** -- New orders, customer updates, and product changes are sent instantly
-* **Cart context** -- Cart hash, currency, and WooCommerce customer ID enrichment
+* **Cart context** -- Cart hash, currency, WooCommerce customer ID, and checkout language (`locale`) enrichment
 * **Pre-built segments** -- 11 ready-to-use customer segments (Repeat Customers, Churning Customers, etc.)
 * **Revenue attribution** -- Track which email campaigns drive revenue
 
@@ -50,7 +50,7 @@ When WooCommerce is active, Segmentflow Connect automatically enables additional
 = Requirements =
 
 * WordPress 5.8 or later
-* PHP 8.1 or later
+* PHP 8.2 or later
 * A [Segmentflow](https://segmentflow.ai) account
 * WooCommerce 5.0 or later (optional -- for e-commerce features)
 
@@ -73,7 +73,13 @@ Yes. Sign up for free at [segmentflow.ai](https://segmentflow.ai).
 
 = What data is synced? =
 
-On plain WordPress: page views and logged-in user identity. With WooCommerce: customer profiles (name, email, address), order history (items, totals, status), and product catalog (name, images, prices). No sensitive payment information is transmitted.
+On plain WordPress: page views and logged-in user identity. With WooCommerce: customer profiles (name, email, address, language preference), order history (items, totals, status, checkout locale), and product catalog (name, images, prices). No sensitive payment information is transmitted.
+
+= How is customer language tracked? =
+
+Segmentflow stores checkout/browsing language as the `locale` profile property for segmentation and localized campaigns. This is separate from billing/shipping country (`country_code`).
+
+The plugin resolves the active WordPress locale at checkout (`determine_locale()` → `get_user_locale()` → `get_locale()`), stamps it on the order as `_segmentflow_locale`, and exposes the same value to the storefront SDK as `context.locale` in `window.__segmentflow_integration_context`. Segmentflow normalizes values to BCP-47 style (for example `ja` → `ja-JP`). Language is never inferred from billing or shipping country.
 
 = Does this plugin slow down my site? =
 
@@ -100,7 +106,7 @@ This SDK collects page view events and, for logged-in users, sends their
 WordPress user ID and email address to Segmentflow for visitor identification.
 
 When WooCommerce is active, additional data is included: WooCommerce customer ID,
-cart hash, and store currency.
+cart hash, store currency, and the resolved checkout/browse locale (`context.locale`).
 
 The "Require Consent" setting can be enabled to prevent tracking until the
 visitor has given consent via your cookie consent solution.
