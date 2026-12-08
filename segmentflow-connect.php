@@ -4,9 +4,9 @@
  * Plugin URI:  https://github.com/segmentflow/segmentflow-connect
  * Description: Connect your WordPress site or WooCommerce store to Segmentflow for AI-powered email marketing, customer segmentation, and revenue attribution.
  * x-release-please-start-version
- * Version:     2.6.0
+ * Version:     2.6.1
  * x-release-please-end
- * Requires at least: 5.8
+ * Requires at least: 5.9
  * Requires PHP: 8.2
  * Author:      Segmentflow
  * Author URI:  https://segmentflow.ai
@@ -16,7 +16,7 @@
  * Domain Path: /languages
  *
  * WC requires at least: 5.0
- * WC tested up to:      11.2
+ * WC tested up to:      11.3
  *
  * @package Segmentflow_Connect
  */
@@ -26,7 +26,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Plugin constants.
  */
-define( 'SEGMENTFLOW_VERSION', '2.6.0' ); // x-release-please-version
+define( 'SEGMENTFLOW_VERSION', '2.6.1' ); // x-release-please-version
 define( 'SEGMENTFLOW_PATH', plugin_dir_path( __FILE__ ) );
 define( 'SEGMENTFLOW_URL', plugin_dir_url( __FILE__ ) );
 define( 'SEGMENTFLOW_BASENAME', plugin_basename( __FILE__ ) );
