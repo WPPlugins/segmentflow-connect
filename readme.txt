@@ -5,7 +5,7 @@ Requires at least: 5.9
 Tested up to: 7.2
 Requires PHP: 8.2
 x-release-please-start-version: .
-Stable tag: 2.6.1
+Stable tag: 2.7.0
 x-release-please-end: .
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -149,6 +149,10 @@ screen.
 10. Settings -- Debug mode, consent required, API host override
 
 == Changelog ==
+
+= 2.7.0 =
+* WooCommerce: discount codes can be limited to returning customers or new customers, checked when the code is applied and again at checkout
+* WooCommerce: discount codes can be limited to one use per customer
 
 = 2.6.1 =
 * Declare compatibility with WordPress 7.2 and WooCommerce 11.3
